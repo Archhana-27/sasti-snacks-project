@@ -1,0 +1,1315 @@
+/* =====================================================
+   SASTI SNACKS - ADMIN PANEL
+   FULL UI REDESIGN
+===================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+.admin-page {
+  min-height: 100vh;
+  background: #f7f8f3;
+  color: #17201a;
+  font-family: Arial, sans-serif;
+  padding: 28px;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.admin-header {
+  background: #ffffff;
+  border: 1px solid #e5eadf;
+  border-radius: 18px;
+  padding: 24px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 25px rgba(0, 64, 20, 0.07);
+}
+
+.admin-header h1 {
+  margin: 0 0 7px;
+  color: #005b20;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.admin-header p {
+  margin: 0;
+  color: #667066;
+  font-size: 14px;
+}
+
+
+/* =====================================================
+   BUTTON BASE
+===================================================== */
+
+.refresh-btn,
+.add-product-btn,
+.edit-btn,
+.delete-btn,
+.save-btn,
+.cancel-btn,
+.logout-btn {
+  border: none;
+  cursor: pointer;
+  border-radius: 9px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.refresh-btn:hover,
+.add-product-btn:hover,
+.edit-btn:hover,
+.delete-btn:hover,
+.save-btn:hover,
+.cancel-btn:hover,
+.logout-btn:hover {
+  transform: translateY(-1px);
+}
+
+
+/* =====================================================
+   HEADER BUTTONS
+===================================================== */
+
+.refresh-btn {
+  padding: 11px 18px;
+  background: #005b20;
+  color: #ffffff;
+}
+
+.refresh-btn:hover {
+  background: #004617;
+}
+
+.add-product-btn {
+  padding: 12px 20px;
+  background: #005b20;
+  color: #ffffff;
+}
+
+.add-product-btn:hover {
+  background: #004617;
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+.admin-page nav {
+  border-radius: 14px !important;
+  border: 1px solid #e4e9df !important;
+  box-shadow: 0 5px 18px rgba(0, 64, 20, 0.05);
+  margin-bottom: 22px;
+}
+
+.admin-page nav button {
+  border-radius: 9px !important;
+  padding: 11px 18px !important;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+
+/* =====================================================
+   SUMMARY CARDS
+===================================================== */
+
+.admin-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.summary-card {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e5eadf;
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 7px 22px rgba(0, 64, 20, 0.06);
+  transition: all 0.25s ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 64, 20, 0.1);
+}
+
+.summary-card::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 100%;
+  left: 0;
+  top: 0;
+  background: #005b20;
+}
+
+.summary-card > span {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e9f5ec;
+  color: #005b20;
+  font-size: 23px;
+}
+
+.summary-card p {
+  margin: 0 0 5px;
+  color: #69736b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.summary-card h2 {
+  margin: 0;
+  color: #17201a;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+
+/* =====================================================
+   MAIN SECTIONS
+===================================================== */
+
+.admin-section {
+  background: #ffffff;
+  border: 1px solid #e5eadf;
+  border-radius: 18px;
+  padding: 26px;
+  margin-bottom: 28px;
+  box-shadow: 0 8px 25px rgba(0, 64, 20, 0.06);
+}
+
+.admin-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.admin-label {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: #08712d;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.admin-section-header h2 {
+  margin: 0 0 6px;
+  color: #17201a;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.admin-section-header p {
+  margin: 0;
+  color: #6b746d;
+  font-size: 14px;
+}
+
+.order-count {
+  background: #e9f5ec;
+  color: #005b20;
+  padding: 10px 16px;
+  border-radius: 9px;
+  font-weight: 800;
+}
+
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+.products-table-wrapper,
+.orders-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e5eadf;
+  border-radius: 12px;
+}
+
+.products-table,
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1050px;
+}
+
+.products-table th,
+.orders-table th {
+  background: #f1f6f1;
+  padding: 15px;
+  text-align: left;
+  font-size: 12px;
+  color: #405047;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.products-table td,
+.orders-table td {
+  padding: 16px 15px;
+  border-bottom: 1px solid #edf0ec;
+  vertical-align: middle;
+  font-size: 14px;
+  color: #29332d;
+}
+
+.products-table tbody tr:last-child td,
+.orders-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.products-table tbody tr:hover,
+.orders-table tbody tr:hover {
+  background: #fafcf9;
+}
+
+
+/* =====================================================
+   PRODUCT DETAILS
+===================================================== */
+
+.product-id {
+  color: #69736b;
+  font-weight: 700;
+}
+
+.product-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 170px;
+}
+
+.product-name-cell strong {
+  color: #17201a;
+}
+
+.product-image-placeholder {
+  width: 44px;
+  height: 44px;
+  background: #edf5ee;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+}
+
+.category-badge {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: #eef6ef;
+  color: #28623a;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.description-cell {
+  max-width: 280px;
+  min-width: 230px;
+  color: #667066;
+  line-height: 1.5;
+}
+
+.price-cell {
+  white-space: nowrap;
+  color: #005b20;
+  font-weight: 800;
+}
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  border: none;
+}
+
+.status-badge.active {
+  background: #e5f5e9;
+  color: #137333;
+}
+
+.status-badge.inactive {
+  background: #fde9e9;
+  color: #c62828;
+}
+
+
+/* =====================================================
+   ACTION BUTTONS
+===================================================== */
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.edit-btn {
+  padding: 8px 12px;
+  background: #edf5ef;
+  color: #006b27;
+}
+
+.edit-btn:hover {
+  background: #dceee0;
+}
+
+.delete-btn {
+  padding: 8px 12px;
+  background: #fff0f0;
+  color: #c62828;
+}
+
+.delete-btn:hover {
+  background: #ffe0e0;
+}
+
+
+/* =====================================================
+   STOCK
+===================================================== */
+
+.stock-cell {
+  color: #005b20;
+  font-weight: 800;
+}
+
+.stock-zero {
+  color: #c62828;
+  font-weight: 800;
+}
+
+
+/* =====================================================
+   ORDERS
+===================================================== */
+
+.address-cell {
+  max-width: 230px;
+  line-height: 1.5;
+  color: #667066;
+}
+
+.order-products {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 180px;
+}
+
+.order-product {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.order-product strong {
+  color: #17201a;
+}
+
+.order-product span {
+  color: #59635c;
+}
+
+.order-product small {
+  color: #7b847d;
+}
+
+.payment-badge {
+  background: #edf5ef;
+  color: #28623a;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.order-total {
+  white-space: nowrap;
+  color: #005b20;
+  font-weight: 800;
+}
+
+
+/* =====================================================
+   ADMIN MESSAGE
+===================================================== */
+
+.admin-message {
+  text-align: center;
+  padding: 55px 20px;
+  color: #69736b;
+}
+
+.admin-message h3 {
+  margin: 0 0 6px;
+  color: #17201a;
+}
+
+
+/* =====================================================
+   ERROR
+===================================================== */
+
+.admin-error {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #fff0f0;
+  border: 1px solid #ffd2d2;
+  color: #b42318;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+.admin-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 35, 12, 0.62);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 9999;
+}
+
+.admin-modal {
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #e1e8e1;
+  border-radius: 18px;
+  padding: 28px;
+  color: #17201a;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.modal-header h2 {
+  margin: 0;
+  color: #17201a;
+  font-size: 23px;
+}
+
+.modal-close {
+  width: 38px;
+  height: 38px;
+  border: none;
+  background: #f0f3ef;
+  color: #39433d;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 23px;
+  transition: 0.2s;
+}
+
+.modal-close:hover {
+  background: #e4ebe4;
+  transform: rotate(90deg);
+}
+
+
+/* =====================================================
+   FORM
+===================================================== */
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.admin-form-group {
+  margin-bottom: 18px;
+}
+
+.admin-form-group label {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: 700;
+  font-size: 13px;
+  color: #27332b;
+}
+
+.admin-form-group input,
+.admin-form-group textarea,
+.admin-form-group select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d3ddd4;
+  border-radius: 9px;
+  font-size: 14px;
+  outline: none;
+  background: #f9fbf9;
+  color: #17201a;
+  transition: 0.2s ease;
+}
+
+.admin-form-group input::placeholder,
+.admin-form-group textarea::placeholder {
+  color: #89938b;
+}
+
+.admin-form-group input:focus,
+.admin-form-group textarea:focus,
+.admin-form-group select:focus {
+  border-color: #08712d;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(8, 113, 45, 0.1);
+}
+
+.admin-form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.admin-form-group select {
+  cursor: pointer;
+}
+
+
+/* =====================================================
+   MODAL ACTIONS
+===================================================== */
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.cancel-btn {
+  padding: 11px 18px;
+  background: #eef1ee;
+  color: #39433d;
+}
+
+.cancel-btn:hover {
+  background: #e1e6e1;
+}
+
+.save-btn {
+  padding: 11px 18px;
+  background: #005b20;
+  color: #ffffff;
+}
+
+.save-btn:hover {
+  background: #004617;
+}
+
+
+/* =====================================================
+   LOGIN PAGE
+===================================================== */
+
+.admin-login-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(0, 91, 32, 0.12),
+      transparent 35%
+    ),
+    #f7f8f3;
+  padding: 20px;
+}
+
+.admin-login-card {
+  width: 100%;
+  max-width: 430px;
+  background: #ffffff;
+  padding: 38px;
+  border: 1px solid #e3e9e3;
+  border-radius: 20px;
+  box-shadow: 0 18px 55px rgba(0, 64, 20, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-login-icon {
+  width: 100%;
+  text-align: center;
+  font-size: 42px;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+.admin-login-card h1 {
+  margin: 0;
+  color: #005b20;
+  text-align: center;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.admin-login-card p {
+  margin: 0 0 10px;
+  text-align: center;
+  color: #718078;
+  font-size: 15px;
+}
+
+
+/* =====================================================
+   LOGIN INPUTS
+===================================================== */
+
+.admin-login-card input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #d3ddd4;
+  border-radius: 9px;
+  background: #f9fbf9;
+  color: #17201a;
+  font-size: 15px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.admin-login-card input::placeholder {
+  color: #89938b;
+}
+
+.admin-login-card input:focus {
+  border-color: #08712d;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(8, 113, 45, 0.1);
+}
+
+.admin-login-card .admin-form-group label {
+  color: #27332b;
+}
+
+
+/* =====================================================
+   LOGIN BUTTON
+===================================================== */
+
+.admin-login-card button {
+  width: 100%;
+  border: none;
+  border-radius: 9px;
+  padding: 13px;
+  background: #005b20;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.admin-login-card button:hover {
+  background: #004617;
+  transform: translateY(-1px);
+}
+
+.admin-login-card button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+
+/* =====================================================
+   LOGIN ERROR
+===================================================== */
+
+.login-error {
+  color: #b42318;
+  background: #fff0f0;
+  border: 1px solid #ffd2d2;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+.logout-btn {
+  padding: 11px 18px;
+  background: #c62828;
+  color: #ffffff;
+}
+
+.logout-btn:hover {
+  background: #a91f1f;
+}
+
+
+/* =====================================================
+   ANALYTICS
+===================================================== */
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.analytics-card {
+  background: #ffffff;
+  border: 1px solid #e1e8e1;
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 5px 18px rgba(0, 64, 20, 0.05);
+}
+
+.analytics-card > span {
+  font-size: 30px;
+}
+
+.analytics-card small {
+  display: block;
+  color: #718078;
+  margin-bottom: 5px;
+}
+
+.analytics-card strong {
+  display: block;
+  color: #17201a;
+  font-size: 20px;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1100px) {
+
+  .admin-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .analytics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+@media (max-width: 700px) {
+
+  .admin-page {
+    padding: 15px;
+  }
+
+  .admin-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-header h1 {
+    font-size: 23px;
+  }
+
+  .admin-section {
+    padding: 18px;
+  }
+
+  .admin-section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .analytics-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-login-card {
+    padding: 28px 22px;
+  }
+}
+
+
+@media (max-width: 450px) {
+
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-page {
+    padding: 10px;
+  }
+
+  .admin-section {
+    padding: 15px;
+  }
+
+  .admin-login-card h1 {
+    font-size: 25px;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+  }
+
+  .modal-actions button {
+    width: 100%;
+  }
+}
+
+
+/* =====================================================
+   ADMIN FINAL UI OVERRIDES
+===================================================== */
+
+/* ALL ADMIN TEXT - BLACK + BOLD */
+.admin-page,
+.admin-page h1,
+.admin-page h2,
+.admin-page h3,
+.admin-page h4,
+.admin-page p,
+.admin-page span,
+.admin-page label,
+.admin-page th,
+.admin-page td,
+.admin-page strong,
+.admin-page small,
+.admin-page button {
+  color: #000000;
+  font-weight: 700;
+}
+
+
+/* =====================================================
+   NAVIGATION BUTTONS
+   DEFAULT = LIGHT
+   HOVER = GREEN
+===================================================== */
+
+.admin-page nav button {
+  background: #eef1ee !important;
+  color: #000000 !important;
+  border: none !important;
+  font-weight: 700 !important;
+  transition: all 0.25s ease !important;
+}
+
+
+/* Remove permanent green from Dashboard */
+.admin-page nav button.save-btn {
+  background: #eef1ee !important;
+  color: #000000 !important;
+}
+
+
+/* Cursor / hover = GREEN */
+.admin-page nav button:hover,
+.admin-page nav button.save-btn:hover,
+.admin-page nav button.cancel-btn:hover {
+  background: #005b20 !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   REFRESH BUTTON
+   DEFAULT = LIGHT
+   HOVER = GREEN
+===================================================== */
+
+.admin-header .refresh-btn {
+  background: #eef1ee !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+  transition: all 0.25s ease;
+}
+
+.admin-header .refresh-btn:hover {
+  background: #005b20 !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   LOGOUT BUTTON
+   DEFAULT = LIGHT
+   HOVER = GREEN
+===================================================== */
+
+.admin-header .delete-btn {
+  background: #eef1ee !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+  transition: all 0.25s ease;
+}
+
+.admin-header .delete-btn:hover {
+  background: #005b20 !important;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.admin-header h1 {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+.admin-header p {
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+
+/* =====================================================
+   SECTION HEADINGS
+===================================================== */
+
+.admin-section-header h2 {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+.admin-section-header p {
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+.admin-label {
+  color: #005b20 !important;
+  font-weight: 800 !important;
+}
+
+
+/* =====================================================
+   SUMMARY CARDS
+===================================================== */
+
+.summary-card p,
+.summary-card h2 {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+.products-table th,
+.orders-table th {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+.products-table td,
+.orders-table td {
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+.product-name-cell strong,
+.order-product strong,
+.product-id {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+
+/* =====================================================
+   CATEGORY / BADGES
+===================================================== */
+
+.category-badge {
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+
+/* =====================================================
+   PRICE
+===================================================== */
+
+.price-cell,
+.order-total,
+.stock-cell {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+
+/* =====================================================
+   ORDER COUNT
+===================================================== */
+
+.order-count {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+
+/* =====================================================
+   ADD PRODUCT
+===================================================== */
+
+.add-product-btn {
+  background: #eef1ee !important;
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+.add-product-btn:hover {
+  background: #005b20 !important;
+  color: #ffffff !important;
+}
+
+
+/* =====================================================
+   EDIT BUTTON
+===================================================== */
+
+.edit-btn {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+.edit-btn:hover {
+  background: #005b20 !important;
+  color: #ffffff !important;
+}
+
+
+/* =====================================================
+   DELETE BUTTON
+===================================================== */
+
+.action-buttons .delete-btn {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+.action-buttons .delete-btn:hover {
+  background: #005b20 !important;
+  color: #ffffff !important;
+}
+
+
+/* =====================================================
+   MODAL BUTTONS
+===================================================== */
+
+.modal-actions .save-btn {
+  background: #eef1ee !important;
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+.modal-actions .save-btn:hover {
+  background: #005b20 !important;
+  color: #ffffff !important;
+}
+
+.modal-actions .cancel-btn {
+  background: #eef1ee !important;
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+.modal-actions .cancel-btn:hover {
+  background: #005b20 !important;
+  color: #ffffff !important;
+}
+
+
+/* =====================================================
+   MODAL TEXT
+===================================================== */
+
+.admin-modal h2,
+.admin-modal label {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+
+/* =====================================================
+   USER / ORDER TEXT
+===================================================== */
+
+.address-cell,
+.order-product span,
+.order-product small,
+.payment-badge {
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+  .admin-page nav button {
+    font-size: 13px;
+  }
+
+  .admin-header h1 {
+    font-size: 23px;
+  }
+
+}
+
+/* =====================================================
+   SUMMARY CARDS - HOVER EFFECT
+===================================================== */
+
+.summary-card {
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Normal state */
+.summary-card,
+.summary-card p,
+.summary-card h2 {
+  color: #000000 !important;
+}
+
+/* Hover state */
+.summary-card:hover {
+  background: #005b20 !important;
+  border-color: #005b20;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 91, 32, 0.20);
+}
+
+/* Hover text = white */
+.summary-card:hover p,
+.summary-card:hover h2 {
+  color: #ffffff !important;
+}
+
+/* Icon box on hover */
+.summary-card:hover > span {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff !important;
+}
+
+/* Center the admin header content */
+.admin-header > div:first-child {
+  text-align: center;
+  flex: 1;
+}
+
+.admin-header h1 {
+  text-align: center;
+}
+
+.admin-header p {
+  text-align: center;
+}
+
+/* =====================================================
+   DASHBOARD SECTION - CENTER ALIGN
+===================================================== */
+
+.admin-section-header {
+  justify-content: center;
+  text-align: center;
+}
+
+.admin-section-header > div {
+  width: 100%;
+  text-align: center;
+}
+
+.admin-section-header h2,
+.admin-section-header p,
+.admin-label {
+  text-align: center;
+}
+
+/* =====================================================
+   ADMIN HEADER - GREEN TITLE & SUBTITLE
+===================================================== */
+
+.admin-header h1 {
+  color: #005b20 !important;
+}
+
+.admin-header p {
+  color: #101010 !important;
+}
